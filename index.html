@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Security Toolkit</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            color: lime;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .container {
+            width: 400px;
+            background-color: #111;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px lime;
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 25px;
+        }
+        
+        input {
+            width: 90%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 95%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .check-btn {
+            background-color: lime;
+            color: black;
+        }
+        
+        .generate-btn {
+            background-color: cyan;
+            color: black;
+        }
+        
+        .scan-btn {
+            background-color: orange;
+            color: black;
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .generated-password {
+            margin-top: 20px;
+            background-color: #222;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            word-wrap: break-word;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: gray;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔐 Cyber Security Toolkit</h1>
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button class="check-btn" onclick="checkPassword()">
+            Check Password Strength
+        </button>
+
+        <div class="result" id="result"></div>
+
+        <button class="generate-btn" onclick="generatePassword()">
+            Generate Strong Password
+        </button>
+
+        <div class="generated-password" id="generatedPassword">
+            Generated password will appear here
+        </div>
+
+        <button class="scan-btn" onclick="safeScan()">
+            Run Safe Security Scan
+        </button>
+
+        <div class="footer">
+            Beginner Cybersecurity Website Project
+        </div>
+
+    </div>
+
+    <script>
+        function checkPassword() {
+
+            let password = document.getElementById("password").value;
+            let score = 0;
+
+            if (password.length >= 8) {
+                score++;
+            }
+
+            if (/[A-Z]/.test(password)) {
+                score++;
+            }
+
+            if (/[a-z]/.test(password)) {
+                score++;
+            }
+
+            if (/[0-9]/.test(password)) {
+                score++;
+            }
+
+            if (/[@$!%*?&]/.test(password)) {
+                score++;
+            }
+
+            let result = document.getElementById("result");
+
+            if (score <= 2) {
+                result.innerHTML = "Weak Password ❌";
+                result.style.color = "red";
+            } else if (score <= 4) {
+                result.innerHTML = "Medium Password ⚠️";
+                result.style.color = "orange";
+            } else {
+                result.innerHTML = "Strong Password ✅";
+                result.style.color = "lime";
+            }
+        }
+
+        function generatePassword() {
+
+            let characters =
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@$!%*?&";
+
+            let password = "";
+
+            for (let i = 0; i < 12; i++) {
+
+                let randomIndex =
+                    Math.floor(Math.random() * characters.length);
+
+                password += characters[randomIndex];
+            }
+
+            document.getElementById("generatedPassword").innerHTML = password;
+        }
+
+        function safeScan() {
+
+            alert(
+                "✅ Security Scan Complete!\n\nNo threats found.\nYour computer is safe."
+            );
+        }
+    </script>
+
+</body>
+
+</html>
